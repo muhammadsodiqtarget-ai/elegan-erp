@@ -122,6 +122,9 @@ button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit
 .wrap>*{margin-bottom:18px}
 .wrap>*:last-child{margin-bottom:0}
 
+#warn{background:linear-gradient(90deg,#FDECEC,#FCF3E3);border-bottom:1px solid #F0C9C9;color:#8C2C22;
+  padding:12px 28px;font-size:13px;line-height:1.5}
+#warn b{font-weight:700}
 .sync{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:500;color:var(--mut);
   border:1px solid var(--line);border-radius:100px;padding:6px 12px 6px 10px;background:var(--card)}
 .lamp{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2.4s infinite}
@@ -418,6 +421,7 @@ tr.late:hover td{background:#FAEDEC}
       <button class="btn ghost sm" onclick="pull(true)">\u27F3 Yangilash</button>
       <button class="btn" id="mainAct"></button>
     </header>
+    <div id="warn" style="display:none"></div>
     <div class="wrap" id="view"></div>
   </main>
 </div>
@@ -514,8 +518,12 @@ function migrate(d){
 }
 async function push(){
   if(!window.storage){setSync('Faqat shu qurilmada',true);return}
-  try{await window.storage.set(KEY,JSON.stringify(S),true);setSync('Jamoa bilan sinxron')}
-  catch(e){setSync('Saqlanmadi \u2014 qayta urining',true)}
+  try{
+    await window.storage.set(KEY,JSON.stringify(S),true);
+    LASTSAVE=Date.now();MODE='ok';
+    setSync('Saqlandi '+new Date(LASTSAVE).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){MODE='err';setSync('SAQLANMADI \u2014 zaxira oling',true)}
+  modeBanner();
 }
 async function commit(msg){S.rev=(S.rev||0)+1;if(UNLOCKED)render();await push();if(msg)toast(msg)}
 function logIt(t,txt){S.log.unshift({t:Date.now(),type:t,by:CUR?CUR.name:'\u2014',txt:txt});S.log=S.log.slice(0,400)}
@@ -564,6 +572,44 @@ function isStale(c){
   return (Date.now()-t)>STALE_DAYS*864e5;
 }
 
+/* ================= SESSIYA & SAQLASH HOLATI ================= */
+const SKEY='elegan:session:v1';
+let MODE='?';                 /* ok | none | err */
+let LASTSAVE=0;
+async function storageProbe(){
+  if(!window.storage)return 'none';
+  try{
+    const t=String(Date.now());
+    await window.storage.set('elegan:probe',t,true);
+    const r=await window.storage.get('elegan:probe',true);
+    return (r&&r.value===t)?'ok':'err';
+  }catch(e){return 'err'}
+}
+async function getSession(){
+  if(!window.storage)return null;
+  try{const r=await window.storage.get(SKEY,false);return r&&r.value?JSON.parse(r.value):null}
+  catch(e){return null}
+}
+async function setSession(days,userId){
+  if(!window.storage)return;
+  try{await window.storage.set(SKEY,JSON.stringify({until:Date.now()+days*864e5,user:userId||null}),false)}catch(e){}
+}
+async function clearSession(){
+  if(!window.storage)return;
+  try{await window.storage.delete(SKEY,false)}catch(e){}
+}
+function modeBanner(){
+  const el=$('warn');if(!el)return;
+  if(MODE==='ok'){el.style.display='none';return}
+  el.style.display='block';
+  el.innerHTML=MODE==='none'
+    ? '\u26A0\uFE0F <b>Ma\u2019lumot saqlanmayapti.</b> Bu fayl Claude ilovasidan tashqarida (kompyuterdagi fayl sifatida) ochilgan \u2014 '+
+      'bunday holatda bulut xotira ishlamaydi va sahifa yopilsa hamma narsa yo\u2018qoladi. '+
+      'Tizimni Claude ilovasidagi havoladan oching, yoki server versiyasiga o\u2018ting.'
+    : '\u26A0\uFE0F <b>Bulut xotira javob bermayapti.</b> Ishlashda davom eting, lekin hoziroq '+
+      '<u style="cursor:pointer" onclick="backupJson()">zaxira nusxa oling</u> \u2014 ma\u2019lumot yo\u2018qolishi mumkin.';
+}
+
 /* ================= AUTH ================= */
 async function hashPw(pw,salt){
   const data=new TextEncoder().encode(salt+'|'+pw);
@@ -586,9 +632,11 @@ function showGate(mode){
   }else{
     box.innerHTML='<label>Parol</label>'+
       '<input class="gate-inp" id="g_p1" type="password" placeholder="\u2022\u2022\u2022\u2022\u2022\u2022" autocomplete="current-password" onkeydown="if(event.key===\'Enter\')tryLogin()">'+
+      '<label style="display:flex;gap:9px;align-items:center;color:#A6AFC0;font-size:12.5px;margin:2px 0 14px;cursor:pointer">'+
+      '<input type="checkbox" id="g_rem" checked style="width:16px;height:16px;accent-color:#F0A319"> Bu qurilmada meni eslab qol (30 kun)</label>'+
       '<button class="gate-btn" onclick="tryLogin()">Kirish</button>'+
       '<div class="gate-err" id="g_err"></div>';
-    hint.textContent='Parolni unutgan bo\u2018lsangiz, rahbaringizga murojaat qiling.';
+    hint.textContent='Eslab qolish yoqilsa, har safar parol so\u2018ralmaydi. \u201CQulflash\u201D tugmasi sessiyani bekor qiladi.';
   }
   $('gate').style.display='flex';$('app').classList.remove('on');
   setTimeout(()=>{const f=$('g_p1');if(f)f.focus()},50);
@@ -600,25 +648,32 @@ async function setupPw(){
   const salt=uid();
   S.auth={salt:salt,hash:await hashPw(p1,salt)};
   await push();
-  unlock();
+  unlock(true);
   toast('Parol o\u2018rnatildi');
+  if(MODE!=='ok')setTimeout(()=>toast('Diqqat: bulut xotira ishlamayapti \u2014 pastdagi ogohlantirishni o\u2018qing'),2400);
 }
 async function tryLogin(){
   const p=$('g_p1').value;
   if(!S.auth){showGate('setup');return}
   const h=await hashPw(p,S.auth.salt);
-  if(h===S.auth.hash)unlock();
+  const rem=$('g_rem')?$('g_rem').checked:true;
+  if(h===S.auth.hash)unlock(rem);
   else{$('g_err').textContent='Parol noto\u2018g\u2018ri';$('g_p1').value='';$('g_p1').focus()}
 }
-function unlock(){
+function unlock(remember){
   UNLOCKED=true;
   $('gate').style.display='none';
   $('app').classList.add('on');
-  render();
+  render();modeBanner();
+  if(remember!==false)setSession(30,CUR?CUR.id:null);
   if(!CUR)pickUser();
   maybeAutoRate();
+  if(S.sheet&&S.sheet.enabled)maybeSheetSync();
 }
-function lockApp(){UNLOCKED=false;CUR=null;closeModal();showGate(S.auth?'login':'setup')}
+async function lockApp(){
+  await clearSession();
+  UNLOCKED=false;CUR=null;closeModal();showGate(S.auth?'login':'setup');
+}
 
 /* ================= CBU rate ================= */
 async function fetchCBU(silent){
@@ -1522,12 +1577,12 @@ function pickUser(){
     const name=$('pu_n').value.trim();
     if(!name){toast('Ismni kiriting yoki ro\u2018yxatdan tanlang');return false}
     const o={id:uid(),name:name,role:$('pu_r').value,store:$('pu_s').value,active:true};
-    S.staff.push(o);CUR=o;
+    S.staff.push(o);CUR=o;setSession(30,o.id);
     logIt('staff','Hodim qo\u2018shildi: '+name);
     commit('Xush kelibsiz, '+name+'!');
   });
 }
-function setUser(id){CUR=staffById(id);closeModal();render();toast('Xush kelibsiz, '+CUR.name+'!')}
+function setUser(id){CUR=staffById(id);setSession(30,CUR.id);closeModal();render();toast('Xush kelibsiz, '+CUR.name+'!')}
 
 /* ================= 7. KATALOG ================= */
 function vCatalog(){
@@ -1653,6 +1708,23 @@ function vSettings(){
   h+='</div>';
 
   h+='<div style="display:flex;flex-direction:column;gap:18px">';
+  /* Ma'lumot holati */
+  const st={ok:['stock-ok','Bulut xotira ishlayapti'],none:['stock-out','Bulut xotira mavjud emas'],err:['stock-out','Bulut xotira javob bermayapti'],'?':['stock-low','Tekshirilmagan']}[MODE]||['stock-low','Noma\u2019lum'];
+  h+='<div class="card"><div class="card-h"><h2>\uD83D\uDEE1 Ma\u2019lumot holati</h2><div class="spacer"></div>'+
+    '<span class="tag '+st[0]+'">'+st[1]+'</span></div>'+
+    '<div style="padding:16px 18px">'+
+    '<dl class="kv">'+
+    '<dt>Oxirgi saqlash</dt><dd>'+(LASTSAVE?new Date(LASTSAVE).toLocaleString('ru-RU'):'\u2014')+'</dd>'+
+    '<dt>Bazada</dt><dd>'+S.clients.length+' mijoz \u00B7 '+S.sales.length+' sotuv \u00B7 '+totals().units+' dona ombor \u00B7 '+S.staff.length+' hodim</dd>'+
+    '<dt>Sessiya</dt><dd>Bu qurilmada 30 kun eslab qolinadi</dd>'+
+    '</dl>'+
+    '<div class="bar" style="margin-top:14px"><button class="btn ghost sm" onclick="recheck()">Qayta tekshirish</button>'+
+    '<button class="btn ghost sm" onclick="backupJson()">Hozir zaxira olish</button></div>'+
+    '<p class="set-note">Bir xil ma\u2019lumotni boshqa qurilmada ko\u2018rish uchun <b>aynan shu havolani</b> oching \u2014 '+
+    'tizimning boshqa nusxasi (eski versiya fayli) o\u2018z alohida bazasiga ega bo\u2018ladi. '+
+    'Eski versiyadagi ma\u2019lumotni ko\u2018chirish uchun: eskisida <b>zaxira nusxa</b> oling \u2192 shu yerda <b>tiklash</b>.</p>'+
+    '</div></div>';
+
   /* Parol */
   h+='<div class="card"><div class="card-h"><h2>\uD83D\uDD10 Kirish paroli</h2></div>'+
     '<div style="padding:16px 18px">'+
@@ -1734,6 +1806,12 @@ async function changePw(){
   S.auth={salt:salt,hash:await hashPw(p1,salt)};
   logIt('auth','Kirish paroli o\u2018zgartirildi');
   commit('Parol o\u2018zgartirildi');
+}
+async function recheck(){
+  MODE=await storageProbe();
+  await push();await pull(false);
+  modeBanner();render();
+  toast(MODE==='ok'?'Xotira ishlayapti \u2014 ma\u2019lumot saqlanmoqda':'Xotira ishlamayapti \u2014 zaxira oling');
 }
 function saveCo(){
   S.company={legal:$('co_l').value.trim(),director:$('co_d').value.trim(),inn:$('co_i').value.trim(),
@@ -2288,8 +2366,15 @@ function csvSales(){
 
 /* ================= boot ================= */
 (async()=>{
+  MODE=await storageProbe();
   await pull(false);
-  if(S.auth)showGate('login');else showGate('setup');
+  const sess=await getSession();
+  if(S.auth&&sess&&sess.until>Date.now()){
+    if(sess.user)CUR=staffById(sess.user)||null;
+    unlock(true);
+  }else{
+    showGate(S.auth?'login':'setup');
+  }
   setInterval(()=>{if(UNLOCKED&&!busy&&document.visibilityState==='visible')pull(false)},30000);
   setInterval(()=>{if(S.tg&&S.tg.enabled)reminderTick()},30000);
   setInterval(maybeAutoRate,30*60e3);
