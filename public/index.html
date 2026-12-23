@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<title>Elegan savdo</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wdth,wght@100..112,400..900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#00142b);--card:light-dark(#fff,#04213f);--ink:light-dark(#002957,#f2f7fc);--mute:light-dark(#47617d,#a9bdd2);--line:light-dark(#d9e2ec,#1d4166);--on:light-dark(#ebfbe7,#0b3a33);--soft:light-dark(#f3f7fb,#082a4d);--navy:#002957;--g:#56db41;--ok:light-dark(#1d7a12,#7be86a);--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Nunito Sans","Avenir Next",Avenir,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08;font-weight:900;text-wrap:balance}h2{font-size:20px;line-height:1.3;font-weight:800;margin:32px 0 12px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 16px;font-weight:700;transition:border-color .15s,background .15s}button:hover{border-color:var(--ink)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2b8cff;outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:clamp(16px,3vw,32px)}.num{font-variant-numeric:tabular-nums}
+.go{background:var(--g);border-color:var(--g);color:#002957;font-weight:800}.go:hover{background:#6be857;border-color:#6be857}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}.seg [aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px var(--g)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:radial-gradient(90% 160% at 85% 0,#0d4a86,#002957 62%);color:#fff;padding-bottom:104px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;padding-block:16px;border-bottom:1px solid #ffffff26}
+.top>b{font-size:24px;font-weight:900;font-stretch:112%;flex:1}
+#meb{color:#fff;font-weight:700;padding:9px 0;min-height:44px}nav{overflow-x:auto;max-width:100%;display:flex;background:#ffffff1a;border-radius:14px;padding:4px}nav a{white-space:nowrap;color:#fff;text-decoration:none;font-weight:700;padding:9px 20px;border-radius:10px;min-height:44px}nav i{font-style:normal;background:var(--g);color:#002957;border-radius:20px;padding:1px 8px;margin-left:6px;font-size:14px}@media(max-width:900px){nav{width:100%;order:3}nav a{flex:1 0 auto;text-align:center;padding-inline:13px;font-size:16px}}nav a[aria-current=page]{background:#fff;color:#002957}
+.hd{padding-top:32px}.hd p{color:#c9d9ea;margin-top:10px;max-width:46ch}
+#fresh{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;margin-top:14px;color:#fff}#fresh::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c,#a9bdd2);flex:none}
+main{display:grid;gap:24px;margin-top:-72px;padding-bottom:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.6vw,28px);box-shadow:0 18px 44px -26px #00295780}.box>h2:first-of-type{margin-top:0}
+@media(min-width:680px){main{grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr)}aside{position:sticky;top:16px;align-self:start}#sell aside{margin-top:-104px}.hd h1,.hd p{max-width:55%}}
+</style>
+<style>
+#login{min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(90% 90% at 80% 0,#0d4a86,#002957 62%)}#login form{display:grid;gap:14px;width:min(100%,400px);background:var(--card);border-radius:22px;padding:30px 26px}#login b{font-size:30px;font-weight:900;font-stretch:112%}#login p{font-size:16px;color:var(--mute)}label{flex:none}
+#toast{position:fixed;z-index:9;left:50%;bottom:76px;transform:translateX(-50%);background:#02213f;color:#fff;border:1px solid var(--g);border-radius:12px;padding:12px 18px;font-weight:700;width:max-content;max-width:calc(100vw - 32px)}
+</style>
+<div id="login" hidden><form id="lf"><b>ELEGAN</b><p id="lp">Login va parolingizni kiriting.</p><label id="lk" hidden>Maxsus kalit (SETUP_KEY)<input id="l-key" type="password" autocomplete="off"></label><label id="ln" hidden>Ismingiz<input id="l-name" maxlength="40" autocomplete="name"></label><label>Login<input id="l-login" maxlength="40" autocapitalize="none" autocomplete="username" required></label><label>Parol<input id="l-pass" type="password" autocomplete="current-password" required></label><p id="lm" class="wr" role="alert"></p><button class="go">Kirish</button></form></div>
+<div id="toast" role="status" hidden></div>
+<div id="app" hidden><header><div class="w"><div class="top"><b>ELEGAN</b><nav id="nav" aria-label="Bo‘limlar"></nav><a id="meb" href="#profil"></a></div>
+<div class="hd"><h1 id="h1">Mijozga qaysi generator kerak?</h1><p id="fresh" role="status">Qoldiq yuklanmoqda</p></div></div></header>
+
+<div id="sell" class="w"><main><section class="box">
+<style>
+.it{display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)}.it.on{background:var(--on);border-radius:12px;border-color:transparent}
+.it>div{flex:1;line-height:1.3}.it b{font-weight:600}.it.on b{font-weight:800}.it small{display:block;color:var(--mute);font-size:15px}
+.it button{width:44px;min-height:44px;padding:0;font-size:21px;border-radius:50%}.it output{width:30px;text-align:center;font-weight:800}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2px 20px}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{display:grid;gap:4px;font-size:15px;font-weight:600;flex:1 1 130px}
+input:not([type=checkbox]){width:100%;min-height:48px;border:1px solid var(--mute);border-radius:12px;background:var(--bg);padding:8px 14px;font-size:17px}
+.ck{display:flex;align-items:center;gap:8px;min-height:46px}.ck input{width:20px;height:20px;accent-color:#2f9e1f}
+#places,#wh{grid-template-columns:1fr 1fr}#places button{display:grid;justify-items:center;gap:4px;padding:14px 8px}#places svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#kwin{font-size:32px!important;font-weight:800;min-height:72px!important}
+</style>
+<h2>Hisoblash usuli</h2>
+<div class="seg" id="mode"><button data-m="list">Jihozlar bo‘yicha</button><button data-m="kw">Mijoz kVt ni biladi</button></div>
+<div id="byKw" hidden><h2>Mijoz so‘ragan quvvat</h2><label>Quvvat, kVt<input id="kwin" type="number" min="0.1" max="5000" step="0.1" inputmode="decimal"></label></div>
+<div id="byList"><h2>Generator qayerga kerak?</h2><div class="seg" id="places"></div>
+<h2>Tok o‘chganda nima ishlab turishi kerak?</h2><div id="list"></div>
+<h2>Ro‘yxatda yo‘q jihoz</h2>
+<form id="add"><label>Nomi<input id="nm" maxlength="40" placeholder="Masalan, kompressor" required></label>
+<label>Quvvati, W<input id="wt" type="number" min="1" max="1000000" inputmode="numeric" required></label>
+<label class="ck"><input id="mt" type="checkbox" checked>Motorli jihoz</label><button>Qo‘shish</button></form></div>
+</section>
+<aside>
+<style>
+#res{border-radius:22px;overflow:hidden;background:var(--card);border:1px solid #2a5c90;box-shadow:0 30px 60px -28px #001a38}
+.sc{background:linear-gradient(#0f4f8e,#063464 68%,#02213f 68%,#02213f);color:#fff;padding:18px 22px 10px}
+.sc>p:first-child{font-weight:600;color:#d5e4f3}#kw{font-size:clamp(50px,6.6vw,70px);line-height:1;font-weight:900;color:var(--g)}#kw span{font-size:.42em;color:#fff}
+#sum{font-size:15px;color:#d5e4f3;min-height:23px;margin-top:4px}#pic svg{display:block;width:100%;height:auto;max-height:190px}
+.bd{padding:18px 22px 22px}.n{font-size:21px;font-weight:800;line-height:1.25}.pr{font-size:38px;font-weight:900;line-height:1.2}
+.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.sp div{background:var(--soft);border-radius:12px;padding:8px 6px;text-align:center;font-size:14px}.sp b{display:block;font-size:24px;line-height:1.2;font-weight:900}.sp .z{color:var(--mute)}.sp .z b{font-weight:400}
+.tip{font-size:15px;margin-top:8px}.wr{color:var(--bad)}.bd>button{width:100%;margin-top:10px}
+#alt{font-size:16px}#alt p{font-weight:800;margin-top:18px}#alt div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}#alt div b{white-space:nowrap}
+#bar{display:none}@media(max-width:679px){#sell{padding-bottom:60px}#bar{position:fixed;z-index:3;inset:auto 0 0;background:var(--navy);color:#fff;border-top:3px solid var(--g);padding:13px 16px;display:flex;justify-content:space-between;gap:12px;font-weight:800;text-decoration:none}}
+</style>
+<div id="res"><div class="sc"><p>Kerakli quvvat</p><p id="kw" class="num" aria-live="polite"></p><p id="sum"></p><div id="pic"></div></div>
+<div class="bd"><div id="best"></div><button id="mk" class="go">KP tayyorlash</button><button id="bk1">Bron yoki sotuv</button><button id="copy">Mijozga matnni nusxalash</button><button id="clear">Tozalash</button><div id="alt"></div></div></div>
+</aside></main>
+<style>
+#stock{margin-bottom:40px}#stock .seg{max-width:420px}.ad{width:44px;min-height:44px;padding:0;border-radius:50%;font-size:20px}.ad[aria-pressed=true]{background:var(--g);color:#002957;border-color:var(--g)}table{width:100%;border-collapse:collapse;margin-top:14px}
+th{text-align:left;font-size:15px;color:var(--mute);border-bottom:2px solid var(--ink)}td,th{padding:12px 8px;vertical-align:top}td{border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}td:nth-child(2){font-weight:800;white-space:nowrap}
+td small{display:block;font-size:15px;font-weight:400;color:var(--mute);white-space:normal}tr.fit td{background:var(--on)}.no{color:var(--bad);font-weight:700}.wide{text-align:center}
+@media(max-width:679px){.wide{display:none}}@media(min-width:680px){.nar{display:none!important}}
+.note{font-size:15px;color:var(--mute);margin-top:14px;max-width:72ch}
+</style>
+<section id="stock" class="box"><h2>Narx va qoldiq</h2><div class="seg" id="flt"><button data-f="1">Omborda bor</button><button data-f="0">Hammasi</button></div>
+<table><thead><tr><th>Model</th><th>Narx</th><th class="wide">Andijon</th><th class="wide">Sergeli</th><th class="wide">BestTools</th><th>Jami</th><th>KP</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="note">Yashil qatorlar mijozga quvvati yetadigan modellar. Narxga moy, antifriz, ustanovka, dostavka va 2 yil garantiya kiradi. “Sotuvga berilgan” donalar jamiga qo‘shilmagan.</p>
+<p class="note">Hisob taxminiy: doimiy yuklama, eng katta bitta yoqilish zarbasi va 25% zaxira. Zavod va katta obyektda yakuniy quvvatni mutaxassis joyida tekshiradi.</p></section>
+<a id="bar" href="#sotuv"><span id="bk"></span><span id="bm"></span></a></div>
+
+<div id="store" class="w" hidden><main><section class="box">
+<style>
+#rows h2{margin:26px 0 6px}#rows input{width:76px;min-height:46px;text-align:center;font-weight:800;font-size:19px;padding:6px;appearance:textfield;-moz-appearance:textfield}#rows input::-webkit-inner-spin-button{appearance:none}
+#rows .it small{color:var(--ok);font-weight:700}
+#save{position:sticky;bottom:10px;z-index:2;margin-top:20px;background:var(--navy);color:#fff;border-radius:16px;padding:12px 12px 12px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;box-shadow:0 14px 30px -12px #001a38}#save span{flex:1 1 150px;font-weight:700}#save #undo{background:none;border-color:#ffffff66;color:#fff}
+#logs div{padding:10px 0;border-top:1px solid var(--line);font-size:16px}#logs small,#ages small{display:block;color:var(--mute);font-size:15px}
+#ages div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}#ages div>span:last-child{text-align:right;font-weight:700}
+</style>
+<h2>Qaysi qoldiqni kiritasiz?</h2><div class="seg" id="wh"></div>
+<p id="lock" class="note wr" hidden></p>
+<div id="rows"></div>
+<div id="save"><span id="msg" role="status"></span><button id="undo">Bekor qilish</button><button id="ok" class="go">Saqlash</button></div>
+</section><aside class="box"><h2>Oxirgi yangilanish</h2><div id="ages"></div><h2 id="lt">O‘zgarishlar</h2><div id="logs"></div></aside></main></div>
+
+<div id="deal" class="w" hidden><main><section class="box"><style>
+.fl2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}.two{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.two button{flex:1 1 180px}
+.ln{border-top:1px solid var(--line);padding:12px 0}.ln .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}.ln small{display:block;font-size:15px;color:var(--mute)}.ln .two{margin-top:8px}.ln .two button{flex:0 1 auto}
+#adm select,#adm input{min-width:0}#pt td{vertical-align:middle}#pt input{width:100%;max-width:120px}textarea{font:inherit;color:inherit;width:100%;border:1px solid var(--mute);border-radius:12px;background:var(--bg);padding:10px 14px}
+</style><h2>Bron yoki sotuv</h2><form id="df" style="display:block"><div class="fl2"><label>Model<select id="d-pid" required></select></label><label>Qaysi ombordan<select id="d-wh" required></select></label><label>Soni<input id="d-qty" type="number" min="1" max="999" value="1" inputmode="numeric" required></label><label>To‘lov turi<select id="d-pay"><option value="cash">Naqd</option><option value="bank">Perechisleniye</option></select></label><label>Mijoz yoki korxona<input id="d-client" maxlength="80" autocomplete="off"></label><label>Mijoz telefoni<input id="d-phone" type="tel" maxlength="30" autocomplete="off"></label></div>
+<div class="two"><button name="a" value="book">24 soatga bron qilish</button><button name="a" value="sell" class="go">Sotildi</button></div></form><p class="note">“Sotildi” bosilsa, ombordagi son o‘zi kamayadi. Bron 24 soatdan keyin o‘zi ochiladi.</p></section>
+<aside class="box"><h2>Faol bronlar</h2><div id="bl"></div><h2>Oxirgi sotuvlar</h2><div id="sl"></div></aside></main></div>
+<div id="adm" class="w" hidden><main><section class="box"><div id="ldb" hidden><h2 style="margin-top:0">Boshlang‘ich ma’lumot</h2><form id="ld" style="display:grid;margin-bottom:28px"><label>Tayyor matnni shu yerga qo‘ying: narx, qoldiq va rekvizitlar birdan kiradi<textarea id="l-text" rows="4" required></textarea></label><button class="go">Yuklash</button></form></div><h2>Oxirgi 30 kun</h2><div id="rep"></div><h2>Narxlar, $</h2><p class="note" style="margin-top:0">Narx o‘zgarsa, sotuvchilar darhol yangisini ko‘radi.</p><table id="pt"><thead><tr><th>Model</th><th>Narx</th><th>ATS bilan</th></tr></thead><tbody id="pb"></tbody></table><div class="two"><button id="ps" class="go">Narxlarni saqlash</button></div><h2>KP uchun rekvizitlar</h2><form id="ff" style="display:grid"><label>Korxona nomi, KP tepasida<input id="f-head" maxlength="120" required></label><label>Manzil, MFO, STIR, hisob raqam<textarea id="f-info" rows="4" maxlength="600" required></textarea></label><label>Korxona nomi, imzo yonida<input id="f-sign" maxlength="120" required></label><label>Direktor<input id="f-dir" maxlength="80" required></label><label>Telefon<input id="f-tel" maxlength="60" required></label><button class="go">Rekvizitlarni saqlash</button></form></section>
+<aside class="box"><h2>Xodimlar</h2><div id="ul"></div><h2>Yangi xodim</h2><form id="uf" style="display:grid" autocomplete="off"><label>Ismi<input id="u-name" maxlength="40" required></label><label>Login (lotincha)<input id="u-login" maxlength="40" autocapitalize="none" autocomplete="off" required></label><label>Roli<select id="u-role"><option value="sotuvchi">Sotuvchi</option><option value="omborchi">Omborchi</option><option value="rahbar">Rahbar</option></select></label><label id="u-wl" hidden>Qaysi ombor<select id="u-wh"><option value="">Hammasi</option><option value="andijon">Andijon</option><option value="sergeli">Sergeli</option><option value="besttools">BestTools</option></select></label><label>Birinchi parol (kamida 8 belgi)<input id="u-pass" type="password" minlength="8" autocomplete="new-password" required></label><button class="go">Qo‘shish</button></form></aside></main></div>
+<div id="prof" class="w" hidden><main><section class="box"><h2>Parolni almashtirish</h2><form id="pf" style="display:grid;max-width:420px"><label>Eski parol<input id="p-old" type="password" autocomplete="current-password" required></label><label>Yangi parol (kamida 8 belgi)<input id="p-new" type="password" minlength="8" autocomplete="new-password" required></label><button class="go">Saqlash</button></form></section><aside class="box"><h2 id="pn"></h2><p id="pr" class="note" style="margin:0 0 14px"></p><button id="out" style="width:100%">Chiqish</button></aside></main></div>
+<div id="calls" class="w" hidden><main><section class="box">
+<style>
+.cd{border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}.cd.due{border:2px solid #3fae2d;background:var(--on)}.cd .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}.cd .h b{font-size:19px}.cd a{color:inherit;font-weight:800}
+.cd p{font-size:16px;margin-top:4px}.cd .m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}.cd .r{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cd .r>*{flex:1 1 130px}.cd label{font-size:15px}
+#fst div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}#fst b{font-size:20px}
+</style><div id="flist"></div></section><aside class="box"><h2>Holat</h2><div id="fst"></div><p id="fmsg" class="note" role="status"></p><p class="note">KP yuborilgach, mijoz bu yerga o‘zi tushadi: 1, 3 va 7-kuni qo‘ng‘iroq. Ro‘yxatni faqat o‘zingiz ko‘rasiz.</p><p class="note">Sayt yopiq bo‘lsa, eslatma kelmaydi. Telefon eslatishi uchun “Kalendarga qo‘shish”ni bosing.</p></aside></main></div>
+<div id="quote" class="w" hidden><main><section class="box">
+<style>
+@media(min-width:680px){#quote main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.kr{border-bottom:1px solid var(--line);padding:14px 0}.kr .a{display:flex;gap:10px;align-items:start}.kr .a>div{flex:1;line-height:1.3}.kr small{display:block;font-size:15px;color:var(--mute)}.kr .a button{width:44px;padding:0;border-radius:50%;flex:none}
+.kr .f{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.kr .f label:first-child{flex:0 1 84px}.kr .s{font-weight:800;margin-top:8px}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}select{font:inherit;color:inherit;width:100%;min-height:48px;border:1px solid var(--mute);border-radius:12px;background:var(--bg);padding:8px 12px;font-size:17px}
+#rt{font-size:24px;font-weight:800}#inc .ck{font-size:16px}
+#pv{background:var(--soft);border-radius:12px;padding:10px;min-height:180px;display:grid;place-items:center;text-align:center;color:var(--mute)}#pv img{width:100%;height:auto;display:block;background:#fff;box-shadow:0 8px 24px -12px #002957}
+.act{display:grid;gap:10px;margin-bottom:14px}#hist button{width:100%;text-align:left;margin-top:8px;font-weight:600}
+</style>
+<h2>Generatorlar</h2><label>Ro‘yxatdan qo‘shish<select id="kadd"></select></label><div id="krows"></div>
+<h2>Narx qanday kiritiladi?</h2><div class="seg" id="kby"><button data-v="rate">$ kursi bo‘yicha</button><button data-v="som">So‘mda qo‘lda</button></div>
+<label id="rl" style="margin-top:12px">Bugungi kurs, 1 $ necha so‘m<input id="rt" inputmode="numeric" autocomplete="off"></label>
+<h2>To‘lov turi</h2><div class="seg" id="kpay"><button data-v="cash">Naqd, QQSsiz</button><button data-v="bank">Perechisleniye, +12% QQS</button></div>
+<h2>Mijoz nima so‘ragan?</h2><div class="seg" id="kkind"><button data-v="opt">Variantlarni solishtiradi</button><button data-v="sum">Hammasini oladi</button></div>
+<h2>KP ma’lumotlari</h2><div class="fl"><label>Mijoz yoki korxona<input id="kcl" maxlength="80" autocomplete="off"></label><label>Mijoz telefoni<input id="kcp" type="tel" maxlength="30" autocomplete="off"></label><label>KP raqami<input id="kno" maxlength="20" autocomplete="off"></label><label>Mas’ul sotuvchi (ixtiyoriy)<input id="ksl" maxlength="60" autocomplete="off"></label><label>Sotuvchi telefoni (ixtiyoriy)<input id="kph" type="tel" maxlength="30" autocomplete="off"></label><label>Narx necha kun amal qiladi (ixtiyoriy)<input id="kdy" value="3" type="number" min="1" max="90" inputmode="numeric"></label></div>
+<h2>Narxga nimalar kiradi?</h2><div id="inc"></div>
+</section><aside class="box"><h2>Tayyor KP</h2><div class="act"><button id="kpdf" class="go">PDF yuklab olish</button><button id="kimg">Rasm qilib nusxalash</button><button id="ktxt">Telegram uchun matn</button><button id="knew">Yangi KP boshlash</button></div><p id="kmsg" role="status" class="note" style="margin:0 0 12px"></p><div id="pv"></div><div id="hist"></div></aside></main></div>
+</div>
+<script src="app.js"></script></body></html>
